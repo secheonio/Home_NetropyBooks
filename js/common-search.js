@@ -263,34 +263,39 @@
                 return;
             }
 
-            let suppressHoverReopen = false;
+            let clickLock = false;
 
-            parent.addEventListener('click', () => {
-                suppressHoverReopen = true;
-                group.classList.remove('is-open');
-                parent.setAttribute('aria-expanded', 'false');
+            const setOpenState = (isOpen) => {
+                group.classList.toggle('is-open', isOpen);
+                parent.setAttribute('aria-expanded', String(isOpen));
+            };
+
+            parent.addEventListener('click', (event) => {
+                event.preventDefault();
+                const nextOpen = !group.classList.contains('is-open');
+                setOpenState(nextOpen);
+                clickLock = nextOpen;
             });
 
             group.addEventListener('mouseenter', () => {
-                if (suppressHoverReopen) {
+                if (clickLock) {
                     return;
                 }
-                group.classList.add('is-open');
-                parent.setAttribute('aria-expanded', 'true');
+                setOpenState(true);
             });
 
             group.addEventListener('mouseleave', () => {
-                suppressHoverReopen = false;
-                group.classList.remove('is-open');
-                parent.setAttribute('aria-expanded', 'false');
+                if (clickLock) {
+                    clickLock = false;
+                }
+                setOpenState(false);
             });
 
             group.addEventListener('focusin', () => {
-                if (suppressHoverReopen) {
+                if (clickLock) {
                     return;
                 }
-                group.classList.add('is-open');
-                parent.setAttribute('aria-expanded', 'true');
+                setOpenState(true);
             });
 
             group.addEventListener('focusout', (event) => {
@@ -299,17 +304,16 @@
                     return;
                 }
 
-                suppressHoverReopen = false;
-                group.classList.remove('is-open');
-                parent.setAttribute('aria-expanded', 'false');
+                clickLock = false;
+                setOpenState(false);
             });
 
             const subLinks = group.querySelectorAll('.site-menu-sub a');
             subLinks.forEach((link) => {
-                link.addEventListener('click', () => {
-                    suppressHoverReopen = true;
-                    group.classList.remove('is-open');
-                    parent.setAttribute('aria-expanded', 'false');
+                link.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    clickLock = false;
+                    setOpenState(false);
                 });
             });
         });
