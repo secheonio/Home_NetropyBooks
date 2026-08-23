@@ -281,6 +281,7 @@ const filterNewBooks = () => {
     const cards = [...document.querySelectorAll('.new-book-card[data-category-id]')];
     const categoryLinks = [...document.querySelectorAll('.book-category-list[aria-label="신간도서 카테고리"] .category-item')];
     const headerLinks = [...document.querySelectorAll('.site-menu-group .site-menu-sub a[href*="books-new.html#"])'];
+    const parentMenuGroup = document.querySelector('.site-menu-group .site-menu-parent[href="books-new.html"]')?.closest('.site-menu-group');
 
     updateNewBooksHeading(isValidCategory ? selectedCategory : '');
 
@@ -302,6 +303,16 @@ const filterNewBooks = () => {
         link.classList.toggle('active', isActive);
         link.setAttribute('aria-current', isActive ? 'page' : 'false');
     });
+
+    if (parentMenuGroup) {
+        const parent = parentMenuGroup.querySelector('.site-menu-parent');
+        const shouldOpen = true;
+        parentMenuGroup.classList.toggle('is-open', shouldOpen);
+        if (parent) {
+            parent.classList.add('active');
+            parent.setAttribute('aria-expanded', 'true');
+        }
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -322,6 +333,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     filterNewBooks();
-    window.addEventListener('hashchange', filterNewBooks);
+    if (window.syncOpenMenuState) {
+        window.syncOpenMenuState();
+    }
+    window.addEventListener('hashchange', () => {
+        filterNewBooks();
+        if (window.syncOpenMenuState) {
+            window.syncOpenMenuState();
+        }
+    });
 });
 window.addEventListener('syntropyCatalogUpdated', syncCatalogWithNewBooksPage);

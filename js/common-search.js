@@ -237,11 +237,43 @@
     };
 
     const syncOpenMenuState = () => {
+        const currentHash = String(window.location.hash || '').replace(/^#/, '');
+        const currentPath = String(window.location.pathname || '').split('/').pop();
         const topGroups = document.querySelectorAll('.site-menu-group');
+
         topGroups.forEach((group) => {
             const parent = group.querySelector('.site-menu-parent');
             if (!parent) return;
-            const shouldOpen = false;
+
+            const parentHref = String(parent.getAttribute('href') || '').trim();
+            const parentPath = parentHref ? new URL(parentHref, window.location.href).pathname.split('/').pop() : '';
+            const subLinks = [...group.querySelectorAll('.site-menu-sub a')];
+            const wasManuallyClosed = group.dataset.manuallyClosed === 'true';
+
+            subLinks.forEach((link) => {
+                const href = String(link.getAttribute('href') || '').trim();
+                const targetUrl = href ? new URL(href, window.location.href) : null;
+                const targetPath = targetUrl ? targetUrl.pathname.split('/').pop() : '';
+                const targetHash = targetUrl ? targetUrl.hash.replace(/^#/, '') : '';
+                const isSamePageHash = Boolean(href.includes('#')) && targetPath === currentPath && targetHash === currentHash;
+                const isCurrentPageLink = targetPath === currentPath && (!currentHash || !targetHash || targetHash === currentHash);
+                const isActiveLink = isSamePageHash || isCurrentPageLink;
+
+                link.classList.toggle('active', isActiveLink);
+                link.setAttribute('aria-current', isActiveLink ? 'page' : 'false');
+            });
+
+            const activeSubLink = subLinks.some((link) => link.classList.contains('active'));
+            const activeByPage = parentPath === currentPath || parent.classList.contains('active');
+            const activeByHash = currentHash
+                ? subLinks.some((link) => {
+                    const href = String(link.getAttribute('href') || '').trim();
+                    return href.includes(`#${currentHash}`);
+                })
+                : false;
+            const shouldOpen = activeByHash || activeSubLink || (!wasManuallyClosed && (activeByPage || group.classList.contains('is-open')));
+
+            parent.classList.toggle('active', activeByPage || activeByHash || activeSubLink);
             group.classList.toggle('is-open', shouldOpen);
             parent.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
         });
@@ -250,7 +282,35 @@
         sideGroups.forEach((group) => {
             const parent = group.querySelector('.menu-parent-link');
             if (!parent) return;
-            const shouldOpen = parent.classList.contains('active') || parent.getAttribute('aria-current') === 'page';
+
+            const items = [...group.querySelectorAll('.submenu-item')];
+            const parentHref = String(parent.getAttribute('href') || '').trim();
+            const parentPath = parentHref ? new URL(parentHref, window.location.href).pathname.split('/').pop() : '';
+
+            items.forEach((item) => {
+                const href = String(item.getAttribute('href') || '').trim();
+                const targetUrl = href ? new URL(href, window.location.href) : null;
+                const targetPath = targetUrl ? targetUrl.pathname.split('/').pop() : '';
+                const targetHash = targetUrl ? targetUrl.hash.replace(/^#/, '') : '';
+                const samePageHash = Boolean(href.includes('#')) && targetPath === currentPath && targetHash === currentHash;
+                const currentPageItem = targetPath === currentPath && (!currentHash || !targetHash || targetHash === currentHash);
+                const isActiveItem = samePageHash || currentPageItem;
+
+                item.classList.toggle('active', isActiveItem);
+                item.setAttribute('aria-current', isActiveItem ? 'page' : 'false');
+            });
+
+            const activeItem = items.some((item) => item.classList.contains('active'));
+            const activeByParent = parentPath === currentPath || parent.classList.contains('active');
+            const activeByHash = currentHash
+                ? items.some((item) => {
+                    const href = String(item.getAttribute('href') || '').trim();
+                    return href.includes(`#${currentHash}`);
+                })
+                : false;
+            const shouldOpen = activeByParent || activeByHash || activeItem || group.classList.contains('is-open');
+
+            parent.classList.toggle('active', activeByParent || activeByHash || activeItem);
             group.classList.toggle('is-open', shouldOpen);
             parent.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
         });
@@ -268,9 +328,19 @@
             const setOpenState = (isOpen) => {
                 group.classList.toggle('is-open', isOpen);
                 parent.setAttribute('aria-expanded', String(isOpen));
+                group.dataset.manuallyClosed = isOpen ? 'false' : 'true';
             };
 
             parent.addEventListener('click', (event) => {
+                const isCurrentActiveGroup = parent.classList.contains('active') || group.classList.contains('is-open');
+                if (parent.getAttribute('href') && parent.getAttribute('href') !== '#') {
+                    const href = parent.getAttribute('href') || '';
+                    const isDirectPage = href && !href.includes('#');
+                    if (isDirectPage && isCurrentActiveGroup) {
+                        event.preventDefault();
+                    }
+                }
+
                 event.preventDefault();
                 const nextOpen = !group.classList.contains('is-open');
                 setOpenState(nextOpen);
@@ -281,6 +351,7 @@
                 if (clickLock) {
                     return;
                 }
+                group.dataset.manuallyClosed = 'false';
                 setOpenState(true);
             });
 
@@ -288,6 +359,7 @@
                 if (clickLock) {
                     clickLock = false;
                 }
+                group.dataset.manuallyClosed = 'true';
                 setOpenState(false);
             });
 
@@ -295,6 +367,7 @@
                 if (clickLock) {
                     return;
                 }
+                group.dataset.manuallyClosed = 'false';
                 setOpenState(true);
             });
 
@@ -305,6 +378,7 @@
                 }
 
                 clickLock = false;
+                group.dataset.manuallyClosed = 'true';
                 setOpenState(false);
             });
 
@@ -312,7 +386,19 @@
             subLinks.forEach((link) => {
                 link.addEventListener('click', (event) => {
                     event.stopPropagation();
+                    const href = String(link.getAttribute('href') || '');
+                    const targetUrl = href ? new URL(href, window.location.href) : null;
+                    const isSamePageHash = Boolean(href.includes('#')) && targetUrl && targetUrl.pathname === window.location.pathname;
+                    clickLock = isSamePageHash;
+
+                    if (isSamePageHash) {
+                        group.dataset.manuallyClosed = 'false';
+                        setOpenState(true);
+                        return;
+                    }
+
                     clickLock = false;
+                    group.dataset.manuallyClosed = 'true';
                     setOpenState(false);
                 });
             });
@@ -568,12 +654,19 @@
 
     window.getSearchCatalogBooks = getSearchCatalogBooks;
     window.initCommonBookSearch = initCommonBookSearch;
+    window.syncOpenMenuState = syncOpenMenuState;
+
+    window.addEventListener('hashchange', () => {
+        syncOpenMenuState();
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initCommonBookSearch();
+            syncOpenMenuState();
         }, { once: true });
     } else {
         initCommonBookSearch();
+        syncOpenMenuState();
     }
 })();

@@ -40,6 +40,9 @@ body {
     box-sizing: border-box; /* 패딩이 너비에 영향을 주지 않도록 박스 모델 설정[cite: 6] */
     display: flex;
     flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
     scroll-behavior: smooth;
 }
@@ -517,6 +520,7 @@ html {
     position: sticky;
     top: 0;
     z-index: 1000;
+    flex: 0 0 auto;
     width: 100%;               /* 화면 가로폭을 가득 채웁니다 */
     background-color: var(--surface-muted); /* 헤더 전체 배경색 */
     border-bottom: 2px solid var(--border); /* 하단 경계선 */
@@ -574,25 +578,22 @@ html {
    3. 본문 전체 컨테이너 (.content-wrapper) - 비교 확인용
    ========================================================================== */
 .content-wrapper {
-    display: flex;             
-    flex-direction: row;       
+    display: flex;
+    flex-direction: row;
     gap: var(--layout-gap);
     flex: 1 1 auto;
+    width: min(100%, var(--site-max-width));
+    max-width: var(--site-max-width);
     min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge legacy */
+    margin: 40px auto 0;
+    padding: 0 var(--site-padding) 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    
-    /* 헤더 안쪽(.header-inner)과 완전히 동일한 규격을 가집니다 */
-    max-width: var(--site-max-width); 
-    margin: 40px auto 0;                
-    padding: 0 var(--site-padding) 30px;   
-    box-sizing: border-box;
 }
 
 .content-wrapper::-webkit-scrollbar {
@@ -601,25 +602,28 @@ html {
     display: none;
 }
 
-.content-wrapper {
-    scroll-snap-type: y proximity;
-}
-
-.content-wrapper > * {
-    scroll-snap-align: start;
-}
-
 /* ==========================================================================
    1. 사이드바 전체 박스 디자인
    ========================================================================== */
 .sidebar {
     flex: 0 0 var(--sidebar-width);
+    width: var(--sidebar-width);
     background-color: var(--surface-muted);
     padding: 18px 16px 16px;
     border-radius: 10px;
     box-sizing: border-box;
     border: 1px dashed var(--earth);
     height: fit-content;
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    position: sticky;
+    top: 18px;
+    align-self: flex-start;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
 }
 
 .sidebar-title {
@@ -1102,33 +1106,87 @@ body:not(.about-page):not(.contact-page) .header-intro-text {
    모바일 반응형 처리 
    화면이 좁아지면(768px 이하) 2단을 1단으로 쌓습니다.
 */
+@media screen and (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+        padding: 0 20px 20px;
+    }
 
-/* 
-   2단 레이아웃을 위한 컨테이너 설정 
-   Flexbox를 사용하여 자식 요소(사이드바, 메인)를 가로로 배치합니다.
-*/
+    .sidebar {
+        flex: none;
+        width: 100%;
+        max-height: none;
+        position: static;
+    }
+
+    .main-content {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+/* ==========================================================================
+   2단 레이아웃 공통 규칙 (공통 문서 레이아웃)
+   마지막 중복 블록을 제거하고 하나의 기준 규칙만 유지합니다.
+   ========================================================================== */
 .content-wrapper {
-    display: flex;             /* 내부 요소를 가로 정렬(Flex) 상태로 만듭니다 */
-    flex-direction: row;       /* 가로 배치 방향을 설정합니다 */
-    gap: 20px;                 /* 사이드바와 본문 사이의 간격을 20px로 줍니다 */
-    max-width: 1200px;         /* 전체 너비를 1200px로 제한하여 가독성을 높입니다 */
-    margin: 40px auto;         /* 화면 중앙에 배치합니다 */
-    padding: 0 20px;           /* 화면 양 끝의 여백을 확보합니다 */
+    display: flex;
+    flex-direction: row;
+    gap: var(--layout-gap);
+    flex: 1 1 auto;
+    width: min(100%, var(--site-max-width));
+    max-width: var(--site-max-width);
+    min-height: 0;
+    margin: 40px auto 0;
+    padding: 0 var(--site-padding) 30px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-/* 좌측 사이드바 스타일 */
 .sidebar {
-    flex: 0 0 15%;           /* 크기가 변하지 않게 너비를 250px로 고정합니다 */
-    background-color: var(--surface-muted); /* 배경색을 연한 세이지로 설정 */
-    padding: 20px;             /* 내부 여백 */
-    border-radius: 10px;       /* 모서리를 둥글게 처리 */
+    flex: 0 0 var(--sidebar-width);
+    width: var(--sidebar-width);
+    background-color: var(--surface-muted);
+    padding: 18px 16px 16px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    border: 1px dashed var(--earth);
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    position: sticky;
+    top: 18px;
+    align-self: flex-start;
+    scrollbar-width: none;
 }
 
-/* 우측 메인 콘텐츠 스타일 */
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
 .main-content {
-    flex: 1;                   /* 남은 공간을 모두 차지하도록 자동 확장합니다 */
-    background-color: var(--surface); /* 종이색 배경으로 본문을 강조 */
-    padding: 20px;             /* 내부 여백 */
-    border-radius: 10px;       /* 모서리를 둥글게 처리 */
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--surface);
+    padding: 20px;
+    border-radius: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 220px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 72, 59, 0.35) transparent;
+}
+
+.main-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background: rgba(37, 72, 59, 0.35);
+    border-radius: 999px;
+}
+
+.main-content::-webkit-scrollbar-track {
+    background: transparent;
 }
 
