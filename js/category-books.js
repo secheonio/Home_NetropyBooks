@@ -16,7 +16,7 @@ const categoryLabelBySlug = {
     cosmos: '우주와 질서',
     evolution: '진화와 협력',
     energy: '문명과 에너지',
-    ecology: '생태철학',
+    ecology: '생태 철학',
     philosophy: '철학'
 };
 

@@ -136,11 +136,21 @@ html {
 
 .site-menu-group:hover .site-menu-sub,
 .site-menu-group:focus-within .site-menu-sub,
-.site-menu-group > .site-menu-parent:hover + .site-menu-sub,
-.site-menu-group > .site-menu-parent:focus + .site-menu-sub {
+.site-menu-group.is-open .site-menu-sub,
+.site-menu-group.is-open:hover .site-menu-sub,
+.site-menu-group.is-open:focus-within .site-menu-sub {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
+}
+
+.site-menu-group:hover > .site-menu-parent,
+.site-menu-group:focus-within > .site-menu-parent,
+.site-menu-group.is-open > .site-menu-parent,
+.site-menu-group.is-open > .site-menu-parent:hover,
+.site-menu-group.is-open > .site-menu-parent:focus-visible {
+    background-color: var(--forest);
+    color: #ffffff;
 }
 
 .site-menu-sub a {
@@ -191,7 +201,141 @@ html {
 
 
 /* ==========================================================================
-   3. 공통 푸터 영역 (Footer Section)
+   3. 공통 사이드바 / 아코디언 메뉴
+   ========================================================================== */
+.sidebar {
+    width: var(--sidebar-width);
+    background: rgba(255,255,255,0.22);
+    border-right: 1px solid rgba(37, 72, 59, 0.16);
+    padding: 20px 18px 40px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-title {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest-deep);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-category {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-parent-link,
+.menu-single {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid rgba(37, 72, 59, 0.18);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.35);
+    color: var(--forest-deep);
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+}
+
+.menu-parent-link::after {
+    content: "+";
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--forest-deep);
+    transition: transform 0.2s ease;
+}
+
+.menu-parent-link.active::after,
+.menu-parent-link[aria-expanded="true"]::after {
+    content: "−";
+}
+
+.menu-parent-link:hover,
+.menu-single:hover,
+.menu-parent-link:focus-visible,
+.menu-single:focus-visible {
+    background: rgba(79, 118, 88, 0.12);
+}
+
+.menu-parent-link.active,
+.menu-single.active {
+    background: var(--forest);
+    color: #fff;
+    border-color: var(--forest);
+}
+
+.menu-parent-link.active::after,
+.menu-parent-link[aria-expanded="true"]::after {
+    color: #fff;
+}
+
+.submenu-list {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 0 10px;
+    border-left: 2px solid rgba(37, 72, 59, 0.16);
+    margin-left: 4px;
+}
+
+.menu-category.is-open .submenu-list {
+    display: flex;
+}
+
+.submenu-item {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    color: var(--forest-deep);
+    text-decoration: none;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid transparent;
+}
+
+.submenu-item:hover,
+.submenu-item:focus-visible {
+    background: rgba(79, 118, 88, 0.08);
+    border-color: rgba(37, 72, 59, 0.18);
+}
+
+.submenu-item.active {
+    background: var(--surface-muted);
+    border-color: rgba(37, 72, 59, 0.18);
+    font-weight: 700;
+}
+
+.menu-single {
+    justify-content: center;
+}
+
+.book-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   4. 공통 푸터 영역 (Footer Section)
    ========================================== */
 /* 모든 페이지 하단에 고정적으로 들어가는 저작권 및 정보 영역입니다.[cite: 6] */
 .footer-section { 
@@ -469,72 +613,67 @@ html {
    1. 사이드바 전체 박스 디자인
    ========================================================================== */
 .sidebar {
-    flex: 0 0 var(--sidebar-width); /* 헤더 왼쪽 로고 박스와 너비 연동 */
-    background-color: var(--surface-muted);     /* 잎과 흙을 연상시키는 표면 톤 */
-    padding: 20px;                 /* 내부 여백 */
-    border-radius: 10px;           /* 둥근 모서리 */
+    flex: 0 0 var(--sidebar-width);
+    background-color: var(--surface-muted);
+    padding: 18px 16px 16px;
+    border-radius: 10px;
     box-sizing: border-box;
-    border: 1px dashed var(--earth);    /* 흙빛 포인트 테두리선 */
-    height: fit-content;           /* 내용물 높이에 맞게 자동 조절 */
+    border: 1px dashed var(--earth);
+    height: fit-content;
 }
 
-/* 사이드바 내부 타이틀 ('Menu') */
 .sidebar-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: #073642;
     margin-top: 0;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #586e75;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(88, 110, 117, 0.75);
     padding-bottom: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-/* ==========================================================================
-   2. 사이드바 네비게이션: 세로 정렬 구조
-   ========================================================================== */
 .sidebar-nav {
     display: flex;
-    flex-direction: column;        /* 모든 메뉴를 세로로 하나씩 정렬 */
-    gap: 12px;                     /* 메뉴 그룹들 사이의 간격 */
+    flex-direction: column;
+    gap: 10px;
 }
 
-/* ==========================================================================
-   3. 하부 메뉴를 포함하는 상위 카테고리 그룹
-   ========================================================================== */
 .menu-category {
     display: flex;
     flex-direction: column;
-    gap: 6px;                      /* 상위 메뉴와 하부 메뉴 리스트 사이 간격 */
+    gap: 5px;
 }
 
-/* 상위 메뉴 링크 (클릭 가능) */
 .menu-parent-link {
     display: block;
     text-decoration: none;
-    color: #073642;                /* 눈에 띄는 진한 청록색 톤 */
-    font-weight: bold;
-    font-size: 1rem;
-    padding: 8px 10px;
-    background: var(--surface);
-    border: 1px solid var(--forest);
+    color: #073642;
+    font-weight: 700;
+    font-size: 0.96rem;
+    padding: 9px 10px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(79, 118, 88, 0.7);
     border-radius: 6px;
     transition: all 0.2s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .menu-parent-link:hover {
     background-color: var(--forest);
     color: #ffffff;
+    transform: translateX(1px);
 }
 
-/* 단독 메뉴 (예: 오시는 길) 스타일 */
 .menu-single {
     display: block;
     text-decoration: none;
     color: #268bd2;
-    font-weight: bold;
-    font-size: 0.95rem;
-    padding: 8px 10px;
-    background: var(--surface);
-    border: 1px solid var(--forest);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 9px 10px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(79, 118, 88, 0.7);
     border-radius: 6px;
     transition: all 0.2s ease;
 }
@@ -542,18 +681,16 @@ html {
 .menu-single:hover {
     background-color: var(--forest);
     color: #ffffff;
+    transform: translateX(1px);
 }
 
-/* ==========================================================================
-   4. 하부 메뉴 영역 (나뭇가지 계층 구조 표현)
-   ========================================================================== */
 .submenu-list {
     display: flex;
-    flex-direction: column;        /* 하부 메뉴들도 세로 정렬 */
-    gap: 4px;                      /* 하부 메뉴 간격 */
-    padding-left: 14px;            /* 오른쪽으로 들여쓰기하여 계층 표현 */
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 12px;
     margin-left: 6px;
-    border-left: 2px solid var(--forest);/* 나무 줄기를 연상시키는 세로 포인트 연결선 (|) */
+    border-left: 2px solid rgba(79, 118, 88, 0.5);
 }
 
 .book-category-list {
@@ -579,29 +716,35 @@ html {
     display: block;
     text-decoration: none;
     color: #586e75;
-    font-size: 0.85rem;
-    padding: 6px 10px;
-    background: rgba(247, 244, 234, 0.72); /* 은은한 종이색 표면 */
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 7px 10px;
+    background: rgba(247, 244, 234, 0.72);
     border-radius: 4px;
-    border: 1px solid var(--border);
+    border: 1px solid rgba(168, 185, 166, 0.9);
     transition: all 0.2s ease;
 }
 
-/* 하부 메뉴 마우스 호버 효과 */
 .submenu-item:hover {
     background-color: var(--forest);
     color: #ffffff;
-    border-color: #2aa198;
-    transform: translateX(3px);    /* 부드럽게 우측으로 이동하는 인터랙션 */
+    border-color: rgba(13, 58, 44, 0.7);
+    transform: translateX(2px);
 }
 
-/* 현재 선택된 활성 상태 표시 */
 .menu-parent-link.active,
 .submenu-item.active,
 .menu-single.active {
-    background-color: var(--forest-deep);
+    background: linear-gradient(180deg, #315741 0%, #1f3d2e 100%);
     color: #ffffff;
-    border-color: #073642;
+    border-color: #1b332d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 8px rgba(37, 72, 59, 0.12);
+    font-weight: 700;
+}
+
+.submenu-item.active {
+    padding-left: 12px;
 }
 
 /* 8개 분야 메뉴는 상위 메뉴보다 작고 서로 다른 색으로 구분합니다. */

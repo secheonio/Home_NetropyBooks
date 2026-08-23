@@ -47,8 +47,8 @@ const defaultBooks = [
     { title: '협력의 진화', author: '로버트 액설로드', category: '진화와 협력', publisher: 'Syntropy Books 큐레이션', description: '경쟁하는 존재들 사이에서 협력이 어떻게 질서로 자리 잡는지 탐구합니다.', stock: 5, status: 'published' },
     { title: '엔트로피', author: '제러미 리프킨', category: '문명과 에너지', publisher: 'Syntropy Books 큐레이션', description: '에너지의 흐름과 문명의 방향을 돌아보며 지속 가능한 전환을 생각하게 합니다.', stock: 8, status: 'published' },
     { title: '에너지와 문명', author: '바츨라프 스밀', category: '문명과 에너지', publisher: 'Syntropy Books 큐레이션', description: '인류 문명의 변화가 에너지의 생산과 사용 방식과 어떻게 연결되는지 분석합니다.', stock: 7, status: 'published' },
-    { title: '오래된 미래', author: '헬레나 노르베리 호지', category: '생태철학', publisher: '중앙북스', description: '지역 공동체의 삶을 통해 성장 중심 문명을 성찰하고 미래의 단서를 찾습니다.', stock: 9, status: 'published' },
-    { title: '침묵의 봄', author: '레이첼 카슨', category: '생태철학', publisher: 'Syntropy Books 큐레이션', description: '자연의 연결망을 무너뜨리는 화학물질의 영향을 알리며 생태적 책임을 일깨웁니다.', stock: 12, status: 'published' },
+    { title: '오래된 미래', author: '헬레나 노르베리 호지', category: '생태 철학', publisher: '중앙북스', description: '지역 공동체의 삶을 통해 성장 중심 문명을 성찰하고 미래의 단서를 찾습니다.', stock: 9, status: 'published' },
+    { title: '침묵의 봄', author: '레이첼 카슨', category: '생태 철학', publisher: 'Syntropy Books 큐레이션', description: '자연의 연결망을 무너뜨리는 화학물질의 영향을 알리며 생태적 책임을 일깨웁니다.', stock: 12, status: 'published' },
     { title: '장자', author: '장자', category: '철학', publisher: '을유문화사', description: '고정된 질서에서 벗어나 변화와 관계의 흐름을 바라보는 감각을 일깨웁니다.', stock: 14, status: 'published' },
     { title: '스피노자 철학', author: '스피노자', category: '철학', publisher: 'Syntropy Books 큐레이션', description: '인간과 자연을 하나의 연결된 질서로 바라보며 함께 존재하는 방식을 생각합니다.', stock: 6, status: 'published' }
 ];
@@ -66,7 +66,7 @@ const incompleteDraftSeedBooks = [
     { title: '공존의 패턴', author: '오태경', publisher: '기록의 숲', category: '진화와 협력', description: '협력이 도덕을 바꾸는 과정을 생각해봅니다.', stock: 2, price: '', cover: 'draft-cover-2.jpg', translator: '', registeredAt: '' },
     { title: '에너지의 일기', author: '홍지우', publisher: 'Syntropy Books 큐레이션', category: '문명과 에너지', description: '', stock: 5, price: '', cover: '', translator: '윤다혜', registeredAt: '2026-08-07' },
     { title: '도시에서 배우는 평온', author: '신유나', publisher: '네온서가', category: '', description: '도시의 소음 속에서 심리적 균형을 찾는 방법을 설명합니다.', stock: 2, price: 20500, cover: '', translator: '', registeredAt: '' },
-    { title: '생태계의 낮은 목소리', author: '문지환', publisher: 'Syntropy Books 큐레이션', category: '생태철학', description: '', stock: 2, price: '', cover: 'draft-cover-3.jpg', translator: '', registeredAt: '2026-08-02' },
+    { title: '생태계의 낮은 목소리', author: '문지환', publisher: 'Syntropy Books 큐레이션', category: '생태 철학', description: '', stock: 2, price: '', cover: 'draft-cover-3.jpg', translator: '', registeredAt: '2026-08-02' },
     { title: '막다른 길의 철학', author: '이한결', publisher: '휴머니티 북스', category: '철학', description: '모순과 멈춤이 만들어내는 생각의 지점을 살펴봅니다.', stock: 3, price: 23000, cover: '', translator: '', registeredAt: '' },
     { title: '새벽의 구조', author: '전예림', publisher: 'Syntropy Books 큐레이TION', category: '철학', description: '', stock: 2, price: '', cover: '', translator: '김보라', registeredAt: '2026-08-11' }
 ];
@@ -88,7 +88,7 @@ const buildInventoryBaseline = () => {
         id: `baseline-${index + 1}`,
         title,
         author: ['에르빈 슈뢰딩거', '대니얼 데닛', '프리초프 카프라', '피터 센게', '제임스 글릭', '복잡계 큐레이션', '칼 세이건', '스티븐 호킹', '리처드 도킨스', '로버트 액설로드', '제러미 리프킨', '바츨라프 스밀', '헬레나 노르베리 호지', '레이첼 카슨', '장자', '스피노자', '서윤아', '최하린', '나재호', '이도엽', '박서린', '정우진', '강민서', '유세은', '빈예준', '오태경', '홍지우', '신유나', '문지환', '이한결', '전예림', '김지혜', '신예린', '이성우', '철학 큐레이션'][index],
-        category: ['생명과학', '생명과학', '시스템 사고', '시스템 사고', '복잡계', '복잡계', '우주와 질서', '우주와 질서', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태철학', '생태철학', '철학', '철학', '생명과학', '철학', '시스템 사고', '복잡계', '미분류', '시스템 사고', '우주와 질서', '철학', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태철학', '철학', '철학', '우주와 질서', '문명과 에너지', '생태철학', '철학'][index],
+        category: ['생명과학', '생명과학', '시스템 사고', '시스템 사고', '복잡계', '복잡계', '우주와 질서', '우주와 질서', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태 철학', '생태 철학', '철학', '철학', '생명과학', '철학', '시스템 사고', '복잡계', '미분류', '시스템 사고', '우주와 질서', '철학', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태 철학', '철학', '철학', '우주와 질서', '문명과 에너지', '생태 철학', '철학'][index],
         publisher: 'Syntropy Books 큐레이션',
         description: '기본 비치 도서 기준 데이터입니다.',
         href: `book-detail.html?book=${encodeURIComponent(title)}`,
@@ -487,7 +487,7 @@ const CATEGORY_ORDER = [
     '우주와 질서',
     '진화와 협력',
     '문명과 에너지',
-    '생태철학',
+    '생태 철학',
     '철학'
 ];
 const UNCATEGORIZED_CATEGORY = '미분류';
@@ -498,7 +498,7 @@ const CATEGORY_COLOR_MAP = Object.freeze({
     '우주와 질서': { background: '#c7e3c0', border: '#75a96d', text: '#2e6130' },
     '진화와 협력': { background: '#c3e1e8', border: '#6fa9b8', text: '#245c6a' },
     '문명과 에너지': { background: '#cbd3ed', border: '#7d8ec5', text: '#344576' },
-    '생태철학': { background: '#dccbea', border: '#a587bd', text: '#5b3d70' },
+    '생태 철학': { background: '#dccbea', border: '#a587bd', text: '#5b3d70' },
     '철학': { background: '#ffffff', border: '#b8c5b8', text: '#25483b' },
     '미분류': { background: '#e9ece9', border: '#b8c5b8', text: '#4a5852' }
 });

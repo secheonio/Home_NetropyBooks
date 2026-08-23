@@ -9,7 +9,7 @@
         { title: '코스모스', author: '칼 세이건', category: '우주와 질서', publisher: '사이언스북스', description: '우주와 생명의 관계를 생각하게 하는 과학 고전입니다.', href: 'cosmos.html?book=코스모스' },
         { title: '이기적 유전자', author: '리처드 도킨스', category: '진화와 협력', publisher: '을유문화사', description: '진화와 생명 유지의 원리를 유전자 관점에서 탐구합니다.', href: 'evolution.html?book=이기적%20유전자' },
         { title: '엔트로피', author: '제러미 리프킨', category: '문명과 에너지', publisher: 'Syntropy Books 큐레이션', description: '에너지와 문명의 흐름을 연결해 바라봅니다.', href: 'energy.html?book=엔트로피' },
-        { title: '오래된 미래', author: '헬레나 노르베리 호지', category: '생태철학', publisher: '중앙북스', description: '지속 가능한 미래를 공동체와 생태의 관점에서 제시합니다.', href: 'ecology.html?book=오래된%20미래' },
+        { title: '오래된 미래', author: '헬레나 노르베리 호지', category: '생태 철학', publisher: '중앙북스', description: '지속 가능한 미래를 공동체와 생태의 관점에서 제시합니다.', href: 'ecology.html?book=오래된%20미래' },
         { title: '장자', author: '장자', category: '철학', publisher: '을유문화사', description: '변화와 관계를 유기적으로 이해하는 철학적 통찰을 담고 있습니다.', href: 'philosophy.html?book=장자' },
         { title: '다윈의 위험한 생각', author: '대니얼 데닛', category: '생명과학', publisher: 'Syntropy Books 큐레이션', description: '진화적 시선이 인간 이해를 어떻게 변화시켰는지 보여줍니다.', href: 'life-science.html?book=다윈의%20위험한%20생각' },
         { title: '협력의 진화', author: '로버트 액설로드', category: '진화와 협력', publisher: 'Syntropy Books 큐레이션', description: '경쟁과 협력이 함께 진화의 토대가 된다는 통찰을 제공합니다.', href: 'evolution.html?book=협력의%20진화' },
@@ -91,7 +91,7 @@
             id: `baseline-${index + 1}`,
             title,
             author: ['에르빈 슈뢰딩거', '대니얼 데닛', '프리초프 카프라', '피터 센게', '제임스 글릭', '복잡계 큐레이션', '칼 세이건', '스티븐 호킹', '리처트 도킨스', '로버트 액설로드', '제러미 리프킨', '바츨라프 스밀', '헬레나 노르베리 호지', '레이첼 카슨', '장자', '스피노자', '서윤아', '최하린', '나재호', '이도엽', '박서린', '정우진', '강민서', '유세은', '빈예준', '오태경', '홍지우', '신유나', '문지환', '이한결', '전예림', '김지혜', '신예린', '이성우', '철학 큐레이션'][index],
-            category: ['생명과학', '생명과학', '시스템 사고', '시스템 사고', '복잡계', '복잡계', '우주와 질서', '우주와 질서', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태철학', '생태철학', '철학', '철학', '생명과학', '철학', '시스템 사고', '복잡계', '미분류', '시스템 사고', '우주와 질서', '철학', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태철학', '철학', '철학', '우주와 질서', '문명과 에너지', '생태철학', '철학'][index],
+            category: ['생명과학', '생명과학', '시스템 사고', '시스템 사고', '복잡계', '복잡계', '우주와 질서', '우주와 질서', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태 철학', '생태 철학', '철학', '철학', '생명과학', '철학', '시스템 사고', '복잡계', '미분류', '시스템 사고', '우주와 질서', '철학', '진화와 협력', '진화와 협력', '문명과 에너지', '문명과 에너지', '생태 철학', '철학', '철학', '우주와 질서', '문명과 에너지', '생태 철학', '철학'][index],
             publisher: 'Syntropy Books 큐레이션',
             description: index === titles.length - 1 ? '자연과 함께 살아가는 삶의 태도와 판단의 기준을 탐구합니다.' : '기본 비치 도서 기준 데이터입니다.',
             href: `book-detail.html?book=${encodeURIComponent(title)}`,
@@ -235,6 +235,123 @@
             .filter((book) => matchesBookTitleQuery(book.title, query))
             .length;
     };
+
+    const syncOpenMenuState = () => {
+        const topGroups = document.querySelectorAll('.site-menu-group');
+        topGroups.forEach((group) => {
+            const parent = group.querySelector('.site-menu-parent');
+            if (!parent) return;
+            const shouldOpen = false;
+            group.classList.toggle('is-open', shouldOpen);
+            parent.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        });
+
+        const sideGroups = document.querySelectorAll('.menu-category');
+        sideGroups.forEach((group) => {
+            const parent = group.querySelector('.menu-parent-link');
+            if (!parent) return;
+            const shouldOpen = parent.classList.contains('active') || parent.getAttribute('aria-current') === 'page';
+            group.classList.toggle('is-open', shouldOpen);
+            parent.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        });
+    };
+
+    const bindTopMenuHoverState = () => {
+        document.querySelectorAll('.site-menu-group').forEach((group) => {
+            const parent = group.querySelector('.site-menu-parent');
+            if (!parent) {
+                return;
+            }
+
+            let suppressHoverReopen = false;
+
+            parent.addEventListener('click', () => {
+                suppressHoverReopen = true;
+                group.classList.remove('is-open');
+                parent.setAttribute('aria-expanded', 'false');
+            });
+
+            group.addEventListener('mouseenter', () => {
+                if (suppressHoverReopen) {
+                    return;
+                }
+                group.classList.add('is-open');
+                parent.setAttribute('aria-expanded', 'true');
+            });
+
+            group.addEventListener('mouseleave', () => {
+                suppressHoverReopen = false;
+                group.classList.remove('is-open');
+                parent.setAttribute('aria-expanded', 'false');
+            });
+
+            group.addEventListener('focusin', () => {
+                if (suppressHoverReopen) {
+                    return;
+                }
+                group.classList.add('is-open');
+                parent.setAttribute('aria-expanded', 'true');
+            });
+
+            group.addEventListener('focusout', (event) => {
+                const nextFocus = event.relatedTarget;
+                if (nextFocus && group.contains(nextFocus)) {
+                    return;
+                }
+
+                suppressHoverReopen = false;
+                group.classList.remove('is-open');
+                parent.setAttribute('aria-expanded', 'false');
+            });
+
+            const subLinks = group.querySelectorAll('.site-menu-sub a');
+            subLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    suppressHoverReopen = true;
+                    group.classList.remove('is-open');
+                    parent.setAttribute('aria-expanded', 'false');
+                });
+            });
+        });
+    };
+
+    const bindSidebarSelectionState = () => {
+        document.querySelectorAll('.menu-category').forEach((group) => {
+            const parent = group.querySelector('.menu-parent-link');
+            const items = group.querySelectorAll('.submenu-item');
+
+            items.forEach((item) => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.menu-category').forEach((otherGroup) => {
+                        const otherParent = otherGroup.querySelector('.menu-parent-link');
+                        const otherItems = otherGroup.querySelectorAll('.submenu-item');
+                        otherGroup.classList.remove('is-open');
+                        if (otherParent) {
+                            otherParent.classList.remove('active');
+                            otherParent.setAttribute('aria-expanded', 'false');
+                        }
+                        otherItems.forEach((otherItem) => otherItem.classList.remove('active'));
+                    });
+
+                    group.classList.add('is-open');
+                    if (parent) {
+                        parent.classList.add('active');
+                        parent.setAttribute('aria-expanded', 'true');
+                    }
+                    items.forEach((candidate) => candidate.classList.toggle('active', candidate === item));
+                });
+            });
+        });
+    };
+
+    syncOpenMenuState();
+    bindTopMenuHoverState();
+    bindSidebarSelectionState();
+    document.addEventListener('DOMContentLoaded', () => {
+        syncOpenMenuState();
+        bindTopMenuHoverState();
+        bindSidebarSelectionState();
+    });
 
     const getCatalogStatusSummary = (books) => {
         const validBooks = Array.isArray(books) ? books.filter(Boolean) : [];
